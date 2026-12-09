@@ -1,0 +1,23 @@
+Q: How do I reset my password?
+A: Use the "Forgot password" link on the login page. If the email does not arrive within 5 minutes, check spam or contact support so an agent can trigger a secure reset.
+
+Q: How do refunds work?
+A: Refund requests are reviewed within 2 business days. Duplicate charges are refunded in full. Unused seat refunds are prorated for the remaining billing period when eligible.
+
+Q: What are the plan limits for Pro?
+A: The Pro plan includes API access, up to 25 agent seats, and standard webhooks. Enterprise plans unlock higher rate limits and dedicated support.
+
+Q: Why are my 2FA codes invalid?
+A: Ensure your phone clock uses automatic network time. If codes still fail, an agent can reset 2FA after verifying account ownership.
+
+Q: What is the SLA for high priority tickets?
+A: High priority tickets receive a first response within 4 business hours. Urgent tickets are targeted within 1 business hour.
+
+Q: Attachments fail to upload
+A: Supported formats include PNG, JPG, PDF and TXT up to 5MB. Clear browser cache or try another browser if uploads still fail.
+
+Q: Webhooks returning 500
+A: Check your endpoint availability and response time. SmartDesk retries failed deliveries up to 3 times with backoff. Share the webhook ID with support for deeper investigation.
+
+Q: How do I update my billing address?
+A: Agents can update the billing address on file. Provide the full company name, street address, city, postal code and country for invoice accuracy.

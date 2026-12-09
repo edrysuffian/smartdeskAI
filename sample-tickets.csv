@@ -1,0 +1,23 @@
+customer_name,customer_email,subject,message,category,priority,sentiment,language
+Alice Tan,alice.tan@example.com,Wrong amount on invoice,"Hello, I was charged twice for my March subscription. Please refund the duplicate payment as soon as possible. The invoice number is INV-2044.",billing,high,negative,en
+Ben Wong,ben.wong@example.com,Cannot reset password,"I tried resetting my password three times but never received the email. Can you help me regain access to my account today?",account,high,negative,en
+Carla Lim,carla.lim@example.com,App crashes on save,"The desktop app crashes every time I click Save on a ticket note. This started after yesterday's update and blocks my work.",technical,urgent,negative,en
+David Ong,david.ong@example.com,Request dark mode,"It would be great if SmartDesk supported a dark mode for night shifts. Many agents in our team would use this feature.",feature_request,low,positive,en
+Elena Ng,elena.ng@example.com,Update company address,"Please update our billing address on file to 12 Orchard Road, Singapore. We need invoices to show the new address.",billing,medium,neutral,en
+Farid Hassan,farid.hassan@example.com,Login page very slow,"The login page takes more than 20 seconds to load during peak hours. Agents are waiting too long to start work.",technical,high,negative,en
+Gina Teo,gina.teo@example.com,Add CSV export,"Could you add a CSV export button on the ticket list? We need this for weekly reporting to management.",feature_request,medium,positive,en
+Hafiz Rahman,hafiz.rahman@example.com,Akaun terkunci,"Saya tidak dapat log masuk selepas beberapa percubaan. Tolong buka semula akaun saya dengan segera.",account,urgent,negative,ms
+Ivy Chen,ivy.chen@example.com,无法收到验证码,"您好，我尝试绑定新手机号，但一直收不到验证码短信。请协助处理。",account,high,negative,zh
+Jason Koh,jason.koh@example.com,Refund request for unused seats,"We paid for 10 seats but only used 6 last month. Can we get a prorated refund for the unused seats?",billing,medium,neutral,en
+Kelly Tan,kelly.tan@example.com,Search returns wrong tickets,"When I search by customer email, unrelated tickets appear in the results. This makes triage much slower for our team.",technical,medium,negative,en
+Liam Foo,liam.foo@example.com,Thank you for quick help,"Just wanted to say the previous support reply was excellent and solved our SSO issue quickly. Great work!",other,low,positive,en
+Maya Devi,maya.devi@example.com,Need invoice PDF copy,"Can you send a PDF copy of invoice INV-1988 to finance@example.com? We misplaced the original attachment.",billing,low,neutral,en
+Nathan Lee,nathan.lee@example.com,Webhook failing with 500,"Our outbound webhook to Slack fails with HTTP 500 since this morning. Please investigate the integration endpoint.",technical,urgent,negative,en
+Olivia Park,olivia.park@example.com,Suggestion for canned replies,"Please consider adding canned replies for common billing questions. It would save agents a lot of typing each day.",feature_request,low,positive,en
+Peter Lim,peter.lim@example.com,Two-factor codes invalid,"My authenticator codes are always marked invalid even though the time on my phone is correct. I cannot access production.",account,urgent,negative,en
+Queenie Ho,queenie.ho@example.com,Confused about plan limits,"I am not sure whether our current plan includes API access. Could you clarify the limits for the Pro plan?",billing,low,neutral,en
+Ravi Kumar,ravi.kumar@example.com,Attachment upload fails,"Uploading PNG screenshots fails with an unexplained error. File size is under 2MB so it should be allowed.",technical,high,negative,en
+Siti Aminah,siti.aminah@example.com,Minta ciri laporan,"Bolehkah SmartDesk menambah laporan harian mengikut kategori tiket? Ini akan membantu penyelia kami.",feature_request,medium,positive,ms
+Tom Hughes,tom.hughes@example.com,General inquiry about SLA,"What is the standard response SLA for high priority tickets on business days? We are evaluating your support process.",other,low,neutral,en
+Uma Sharma,uma.sharma@example.com,Card declined but money deducted,"My card was declined in the UI but my bank shows a deduction. Please check and reverse any duplicate hold.",billing,urgent,negative,en
+Victor Yap,victor.yap@example.com,Keyboard shortcut request,"Please add a keyboard shortcut to mark a ticket as resolved. Power users would benefit from faster workflows.",feature_request,low,positive,en
