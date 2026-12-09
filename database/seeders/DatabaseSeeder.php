@@ -4,12 +4,10 @@ namespace Database\Seeders;
 
 use App\Enums\AiStatus;
 use App\Enums\SourceType;
-use App\Enums\TicketCategory;
-use App\Enums\TicketPriority;
-use App\Enums\TicketSentiment;
 use App\Enums\TicketStatus;
 use App\Models\Ticket;
 use App\Models\User;
+use App\Services\Ai\FakeTicketAiService;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
@@ -53,6 +51,8 @@ class DatabaseSeeder extends Seeder
             return;
         }
 
+        $fakeAi = app(FakeTicketAiService::class);
+
         while (($row = fgetcsv($handle)) !== false) {
             if (count($row) !== count($header)) {
                 continue;
@@ -64,10 +64,13 @@ class DatabaseSeeder extends Seeder
                 continue;
             }
 
-            $email = $data['customer_email'] ?? null;
+            // Official CSV columns: name, email, subject, message, status
+            $email = $data['email'] ?? $data['customer_email'] ?? null;
+            $name = $data['name'] ?? $data['customer_name'] ?? null;
             $subject = $data['subject'] ?? null;
+            $message = $data['message'] ?? null;
 
-            if (! $email || ! $subject) {
+            if (! $email || ! $name || ! $subject || ! $message) {
                 continue;
             }
 
@@ -80,22 +83,37 @@ class DatabaseSeeder extends Seeder
                 continue;
             }
 
-            Ticket::query()->create([
+            $status = TicketStatus::tryFrom(strtolower((string) ($data['status'] ?? 'new')))
+                ?? TicketStatus::New;
+
+            $ticket = Ticket::query()->create([
                 'reference' => Ticket::generateReference(),
-                'customer_name' => $data['customer_name'],
+                'customer_name' => $name,
                 'customer_email' => $email,
                 'subject' => $subject,
-                'message' => $data['message'],
-                'status' => TicketStatus::New,
-                'category' => TicketCategory::tryFrom($data['category'] ?? '')?->value,
-                'priority' => TicketPriority::tryFrom($data['priority'] ?? '')?->value,
-                'sentiment' => TicketSentiment::tryFrom($data['sentiment'] ?? '')?->value,
-                'summary' => mb_substr('Imported sample: '.$subject, 0, 200),
-                'language' => $data['language'] ?? 'en',
-                'category_source' => isset($data['category']) ? SourceType::Ai : null,
-                'priority_source' => isset($data['priority']) ? SourceType::Ai : null,
-                'ai_status' => AiStatus::Done,
+                'message' => $message,
+                'status' => $status,
+                'ai_status' => AiStatus::Pending,
             ]);
+
+            // Pre-classify with the fake driver so migrate --seed gives a usable dashboard
+            // without requiring queue:work first. Live tickets still go through the queue job.
+            try {
+                $classification = $fakeAi->classify($ticket);
+
+                $ticket->forceFill([
+                    'category' => $classification->category,
+                    'priority' => $classification->priority,
+                    'sentiment' => $classification->sentiment,
+                    'summary' => $classification->summary,
+                    'language' => $classification->language,
+                    'category_source' => SourceType::Ai,
+                    'priority_source' => SourceType::Ai,
+                    'ai_status' => AiStatus::Done,
+                ])->save();
+            } catch (\Throwable) {
+                $ticket->forceFill(['ai_status' => AiStatus::Failed])->save();
+            }
         }
 
         fclose($handle);

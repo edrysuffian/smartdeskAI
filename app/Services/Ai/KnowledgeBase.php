@@ -10,6 +10,8 @@ class KnowledgeBase
     /**
      * Return the most relevant FAQ entries for a ticket (simple keyword RAG).
      *
+     * Entries in faq.txt are separated by a line containing only "---".
+     *
      * @return list<string>
      */
     public function relevantEntries(string $subject, string $message, int $limit = 3): array
@@ -21,11 +23,11 @@ class KnowledgeBase
         }
 
         $raw = File::get($path);
-        $blocks = preg_split('/\n{2,}/', trim($raw)) ?: [];
+        $blocks = preg_split('/^\s*---\s*$/m', $raw) ?: [];
 
         $query = Str::lower($subject.' '.$message);
-        $tokens = collect(preg_split('/\W+/', $query) ?: [])
-            ->filter(fn (string $token) => strlen($token) > 2)
+        $tokens = collect(preg_split('/\W+/u', $query) ?: [])
+            ->filter(fn (string $token) => mb_strlen($token) > 2)
             ->unique()
             ->values();
 
@@ -34,7 +36,8 @@ class KnowledgeBase
         foreach ($blocks as $block) {
             $block = trim($block);
 
-            if ($block === '') {
+            // Skip header/intro text; keep real Q/A entries only.
+            if ($block === '' || ! Str::contains($block, 'Q:')) {
                 continue;
             }
 

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Enums\AiStatus;
+use App\Enums\TicketCategory;
 use App\Enums\TicketStatus;
 use App\Http\Requests\StoreTicketRequest;
 use App\Jobs\ClassifyTicketJob;
@@ -14,7 +15,9 @@ class PublicTicketController extends Controller
 {
     public function create(): View
     {
-        return view('tickets.public.create');
+        return view('tickets.public.create', [
+            'categories' => TicketCategory::cases(),
+        ]);
     }
 
     public function store(StoreTicketRequest $request): RedirectResponse
@@ -25,6 +28,7 @@ class PublicTicketController extends Controller
             'customer_email' => $request->validated('customer_email'),
             'subject' => $request->validated('subject'),
             'message' => $request->validated('message'),
+            'category' => $request->validated('category'),
             'status' => TicketStatus::New,
             'ai_status' => AiStatus::Pending,
         ]);

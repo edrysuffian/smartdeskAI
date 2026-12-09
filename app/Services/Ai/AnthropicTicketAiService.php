@@ -18,6 +18,7 @@ class AnthropicTicketAiService implements TicketAiService
         protected PromptLoader $prompts,
         protected AiRequestLogger $logger,
         protected KnowledgeBase $knowledgeBase,
+        protected AiJsonParser $jsonParser,
     ) {}
 
     public function classify(Ticket $ticket): TicketClassification
@@ -28,7 +29,7 @@ class AnthropicTicketAiService implements TicketAiService
         try {
             $raw = $this->chat($ticket, 'classify', $system, $user);
 
-            return TicketClassification::fromArray($this->decodeJson($raw));
+            return TicketClassification::fromArray($this->jsonParser->parse($raw));
         } catch (InvalidArgumentException $first) {
             Log::warning('Anthropic classify parse failed; retrying with stricter prompt.', [
                 'ticket_id' => $ticket->id,
@@ -38,7 +39,7 @@ class AnthropicTicketAiService implements TicketAiService
             $strict = $this->prompts->load('classify_strict');
             $raw = $this->chat($ticket, 'classify', $strict, $user);
 
-            return TicketClassification::fromArray($this->decodeJson($raw));
+            return TicketClassification::fromArray($this->jsonParser->parse($raw));
         }
     }
 
@@ -141,19 +142,4 @@ CUSTOMER_TICKET_END
 TXT;
     }
 
-    /**
-     * @return array<string, mixed>
-     */
-    protected function decodeJson(string $raw): array
-    {
-        $cleaned = trim($raw);
-        $cleaned = preg_replace('/^```json\s*|\s*```$/i', '', $cleaned) ?? $cleaned;
-        $decoded = json_decode($cleaned, true);
-
-        if (! is_array($decoded)) {
-            throw new InvalidArgumentException('AI response was not valid JSON.');
-        }
-
-        return $decoded;
-    }
 }

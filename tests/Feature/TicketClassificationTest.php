@@ -186,6 +186,7 @@ class TicketClassificationTest extends TestCase
             'customer_name' => 'Pat Lee',
             'customer_email' => 'pat@example.com',
             'subject' => 'Cannot access billing portal',
+            'category' => 'billing',
             'message' => 'I have been unable to open the billing portal for the last two days and need help.',
         ]);
 

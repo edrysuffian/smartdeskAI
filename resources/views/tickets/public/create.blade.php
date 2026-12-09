@@ -43,7 +43,21 @@
                 <div>
                     <label class="block text-sm font-medium mb-1" for="subject">Subject</label>
                     <input id="subject" name="subject" value="{{ old('subject') }}" required maxlength="200"
-                           class="w-full rounded border-slate-300 shadow-sm focus:border-slate-500 focus:ring-slate-500">
+                           class="w-full rounded border border-gray-300 shadow-sm">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium mb-1" for="category">Category</label>
+                    <select id="category" name="category" required
+                            class="w-full rounded border border-gray-300 shadow-sm bg-white"
+                            style="appearance:auto;background:#fff;padding:0.5rem 0.75rem;">
+                        <option value="" disabled @selected(old('category', '') === '')>Select a category</option>
+                        @foreach ($categories as $category)
+                            <option value="{{ $category->value }}" @selected(old('category') === $category->value)>
+                                {{ $category->label() }}
+                            </option>
+                        @endforeach
+                    </select>
                 </div>
 
                 <div>
@@ -53,9 +67,11 @@
                     <p class="text-xs text-slate-500 mt-1">20–5,000 characters</p>
                 </div>
 
-                <div class="flex items-center justify-between pt-2">
-                    <a href="{{ route('login') }}" class="text-sm text-slate-600 hover:text-slate-900">Agent login</a>
-                    <button type="submit" class="inline-flex items-center px-4 py-2 bg-slate-900 text-white rounded hover:bg-slate-800">
+                <div class="flex items-center justify-between gap-4 pt-4">
+                    <a href="{{ route('login') }}" class="text-sm text-gray-600 hover:text-gray-900 underline">Agent login</a>
+                    <button type="submit"
+                            class="inline-flex items-center px-5 py-2.5 bg-gray-900 text-white text-sm font-semibold rounded-md hover:bg-gray-800"
+                            style="background:#111827;color:#fff;padding:0.65rem 1.25rem;border:0;border-radius:0.375rem;cursor:pointer;font-weight:600;">
                         Submit ticket
                     </button>
                 </div>

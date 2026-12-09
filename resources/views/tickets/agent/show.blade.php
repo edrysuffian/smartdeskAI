@@ -74,18 +74,30 @@
                             @csrf
                             @method('PATCH')
                             <div>
-                                <label class="text-sm">Category (source: {{ $ticket->category_source?->label() ?? '—' }})</label>
-                                <select name="category" class="w-full rounded border-gray-300" required>
+                                <label for="override-category" class="block text-sm font-medium text-gray-700 mb-1">
+                                    Category <span class="text-gray-500 font-normal">(source: {{ $ticket->category_source?->label() ?? '—' }})</span>
+                                </label>
+                                <select id="override-category" name="category"
+                                        class="w-full rounded-md border border-gray-300 shadow-sm bg-white" required>
+                                    <option value="" disabled @selected($ticket->category === null)>Select category</option>
                                     @foreach ($categories as $category)
-                                        <option value="{{ $category->value }}" @selected($ticket->category?->value === $category->value)>{{ $category->label() }}</option>
+                                        <option value="{{ $category->value }}" @selected($ticket->category?->value === $category->value)>
+                                            {{ $category->label() }}
+                                        </option>
                                     @endforeach
                                 </select>
                             </div>
                             <div>
-                                <label class="text-sm">Priority (source: {{ $ticket->priority_source?->label() ?? '—' }})</label>
-                                <select name="priority" class="w-full rounded border-gray-300" required>
+                                <label for="override-priority" class="block text-sm font-medium text-gray-700 mb-1">
+                                    Priority <span class="text-gray-500 font-normal">(source: {{ $ticket->priority_source?->label() ?? '—' }})</span>
+                                </label>
+                                <select id="override-priority" name="priority"
+                                        class="w-full rounded-md border border-gray-300 shadow-sm bg-white" required>
+                                    <option value="" disabled @selected($ticket->priority === null)>Select priority</option>
                                     @foreach ($priorities as $priority)
-                                        <option value="{{ $priority->value }}" @selected($ticket->priority?->value === $priority->value)>{{ $priority->label() }}</option>
+                                        <option value="{{ $priority->value }}" @selected($ticket->priority?->value === $priority->value)>
+                                            {{ $priority->label() }}
+                                        </option>
                                     @endforeach
                                 </select>
                             </div>

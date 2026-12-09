@@ -1,0 +1,45 @@
+{
+  "_note": "The exact shape your classify() call must produce after parsing. Any other value must be rejected by your validation.",
+  "allowed_values": {
+    "category": ["billing", "technical", "account", "feature_request", "other"],
+    "priority": ["low", "medium", "high", "urgent"],
+    "sentiment": ["positive", "neutral", "negative"],
+    "summary": "string, one sentence, max 200 characters",
+    "language": "ISO 639-1 code, e.g. en, ms, zh"
+  },
+  "valid_example": {
+    "category": "billing",
+    "priority": "high",
+    "sentiment": "negative",
+    "summary": "Customer was charged RM49.90 twice on 2 November and wants the duplicate refunded.",
+    "language": "en"
+  },
+  "invalid_examples": [
+    {
+      "reason": "priority not allowed",
+      "data": {
+        "category": "billing",
+        "priority": "critical",
+        "sentiment": "negative",
+        "summary": "Charged twice.",
+        "language": "en"
+      }
+    },
+    {
+      "reason": "missing field",
+      "data": {
+        "category": "technical",
+        "priority": "medium",
+        "summary": "App crashes on login."
+      }
+    },
+    {
+      "reason": "not JSON",
+      "raw": "Sure! Here is the classification: category = technical"
+    },
+    {
+      "reason": "JSON wrapped in markdown fence (decide how you handle this and explain in README)",
+      "raw": "```json\n{\"category\":\"account\",\"priority\":\"low\",\"sentiment\":\"neutral\",\"summary\":\"User asks how to change email.\",\"language\":\"ms\"}\n```"
+    }
+  ]
+}

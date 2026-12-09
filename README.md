@@ -70,6 +70,10 @@ Config lives in `config/ai.php`. Keys stay in `.env` only.
 - Public form rate-limited to 5/min/IP.
 - Every AI call is logged to `ai_requests` (no API keys stored).
 
+Classification shape must match `expected-ai-output.json`. Validation rejects anything outside the allow-lists (e.g. `priority: critical`), missing fields, and non-JSON prose.
+
+**Markdown fences:** if the model wraps JSON in ` ```json ... ``` `, `AiJsonParser` strips the fence and parses the object inside. We treat fenced JSON as recoverable (not a hard failure), then still run full DTO validation on the fields.
+
 ## Tests
 
 ```bash
