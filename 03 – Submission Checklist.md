@@ -1,0 +1,23 @@
+# 03 – Submission Checklist
+
+- [x] Laravel project with PHP 8.3, MySQL, Node/npm
+- [x] Public ticket form with Form Request validation and SD-###### reference
+- [x] Queued AI classification job (database queue)
+- [x] Agent dashboard with filters, search, pagination (15)
+- [x] Draft reply generation with edit + save
+- [x] Manual category/priority override with ai/agent source
+- [x] AI status pending/done/failed + Retry
+- [x] Stats panel (per category + reclassify share)
+- [x] `TicketAiService` interface + provider binding
+- [x] Http client with timeout/retry; no official SDKs
+- [x] Structured JSON + DTO validation + strict prompt retry
+- [x] Prompts in `resources/prompts/`
+- [x] Prompt injection defence documented in README
+- [x] `config/ai.php` + empty keys in `.env.example`
+- [x] Draft cache 10 min + rate limits
+- [x] `ai_requests` logging
+- [x] `AI_DRIVER=fake` works without API key
+- [x] `migrate --seed` creates agent + imports `sample-tickets.csv`
+- [x] Tests with `Http::fake()` / `Queue::fake()`
+- [x] README with setup, login, AI notes, improvements, hours, tooling
+- [x] Bonus: similar tickets, streaming draft, FAQ RAG, fallback provider, Docker

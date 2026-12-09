@@ -1,0 +1,72 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_KEY: base64:skmonYJ3Cr3Il2BMG2KEVASgDN7XBEK32d/zDQsAK5U=
+      APP_URL: http://localhost:8000
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: smartdesk_ai_ticket
+      DB_USERNAME: smartdesk
+      DB_PASSWORD: secret
+      QUEUE_CONNECTION: database
+      CACHE_STORE: database
+      SESSION_DRIVER: database
+      AI_DRIVER: fake
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - db
+    command: >
+      sh -c "composer install --no-interaction
+      && php artisan migrate --seed --force
+      && php artisan serve --host=0.0.0.0 --port=8000"
+
+  queue:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_KEY: base64:skmonYJ3Cr3Il2BMG2KEVASgDN7XBEK32d/zDQsAK5U=
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: smartdesk_ai_ticket
+      DB_USERNAME: smartdesk
+      DB_PASSWORD: secret
+      QUEUE_CONNECTION: database
+      CACHE_STORE: database
+      SESSION_DRIVER: database
+      AI_DRIVER: fake
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - db
+      - app
+    command: >
+      sh -c "composer install --no-interaction
+      && php artisan queue:work --sleep=1 --tries=3"
+
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: smartdesk_ai_ticket
+      MYSQL_USER: smartdesk
+      MYSQL_PASSWORD: secret
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3307:3306"
+    volumes:
+      - smartdesk_mysql:/var/lib/mysql
+
+volumes:
+  smartdesk_mysql:
