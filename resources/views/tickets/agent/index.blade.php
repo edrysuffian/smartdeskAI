@@ -33,49 +33,37 @@
             </div>
 
             <div class="bg-white border border-gray-200 rounded p-4">
-                <form method="GET" class="grid grid-cols-1 md:grid-cols-5 gap-3 items-end">
-                    <div>
-                        <label for="filter-q" class="block text-sm font-medium text-gray-700 mb-1">Search</label>
-                        <input id="filter-q" type="text" name="q" value="{{ $filters['q'] ?? '' }}"
-                               placeholder="Subject or message"
-                               class="w-full rounded-md border border-gray-300 shadow-sm">
-                    </div>
-                    <div>
-                        <label for="filter-category" class="block text-sm font-medium text-gray-700 mb-1">Category</label>
-                        <select id="filter-category" name="category"
-                                class="w-full rounded-md border border-gray-300 shadow-sm bg-white">
-                            <option value="">All categories</option>
-                            @foreach ($categories as $category)
-                                <option value="{{ $category->value }}" @selected(($filters['category'] ?? '') === $category->value)>
-                                    {{ $category->label() }}
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
-                    <div>
-                        <label for="filter-priority" class="block text-sm font-medium text-gray-700 mb-1">Priority</label>
-                        <select id="filter-priority" name="priority"
-                                class="w-full rounded-md border border-gray-300 shadow-sm bg-white">
-                            <option value="">All priorities</option>
-                            @foreach ($priorities as $priority)
-                                <option value="{{ $priority->value }}" @selected(($filters['priority'] ?? '') === $priority->value)>
-                                    {{ $priority->label() }}
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
-                    <div>
-                        <label for="filter-status" class="block text-sm font-medium text-gray-700 mb-1">Status</label>
-                        <select id="filter-status" name="status"
-                                class="w-full rounded-md border border-gray-300 shadow-sm bg-white">
-                            <option value="">All statuses</option>
-                            @foreach ($statuses as $status)
-                                <option value="{{ $status->value }}" @selected(($filters['status'] ?? '') === $status->value)>
-                                    {{ $status->label() }}
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
+                <form method="GET" class="grid grid-cols-1 md:grid-cols-5 gap-3 items-center">
+                    <input id="filter-q" type="text" name="q" value="{{ $filters['q'] ?? '' }}"
+                           placeholder="Subject or message" aria-label="Search"
+                           class="w-full rounded-md border border-gray-300 shadow-sm">
+                    <select id="filter-category" name="category" aria-label="Category"
+                            class="w-full rounded-md border border-gray-300 shadow-sm bg-white">
+                        <option value="">All categories</option>
+                        @foreach ($categories as $category)
+                            <option value="{{ $category->value }}" @selected(($filters['category'] ?? '') === $category->value)>
+                                {{ $category->label() }}
+                            </option>
+                        @endforeach
+                    </select>
+                    <select id="filter-priority" name="priority" aria-label="Priority"
+                            class="w-full rounded-md border border-gray-300 shadow-sm bg-white">
+                        <option value="">All priorities</option>
+                        @foreach ($priorities as $priority)
+                            <option value="{{ $priority->value }}" @selected(($filters['priority'] ?? '') === $priority->value)>
+                                {{ $priority->label() }}
+                            </option>
+                        @endforeach
+                    </select>
+                    <select id="filter-status" name="status" aria-label="Status"
+                            class="w-full rounded-md border border-gray-300 shadow-sm bg-white">
+                        <option value="">All statuses</option>
+                        @foreach ($statuses as $status)
+                            <option value="{{ $status->value }}" @selected(($filters['status'] ?? '') === $status->value)>
+                                {{ $status->label() }}
+                            </option>
+                        @endforeach
+                    </select>
                     <button type="submit" class="rounded-md bg-gray-900 text-white px-4 py-2 h-[42px]">Filter</button>
                 </form>
             </div>
